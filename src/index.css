@@ -1,0 +1,366 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #070d15;
+  --bg-elevated: #0c1522;
+  --surface: rgba(13, 23, 37, 0.78);
+  --surface-solid: #0d1827;
+  --surface-hover: rgba(18, 33, 52, 0.92);
+  --surface-inset: rgba(7, 13, 23, 0.78);
+  --border: rgba(142, 192, 232, 0.14);
+  --border-strong: rgba(142, 192, 232, 0.3);
+  --ink: #edf4fb;
+  --ink-2: #9db4cb;
+  --muted: #657f9a;
+  --accent: #5fa8dc;
+  --accent-bright: #90ccf5;
+  --accent-deep: #1b5079;
+  --accent-contrast: #06101a;
+  --accent-soft: rgba(95, 168, 220, 0.12);
+  --accent-ring: rgba(95, 168, 220, 0.36);
+  --status: #4fd1a5;
+  --code-bg: #060b12;
+  --code-surface: #0b1422;
+  --code-border: rgba(142, 192, 232, 0.14);
+  --nav-bg: rgba(7, 13, 21, 0.3);
+  --grid-line: rgba(142, 192, 232, 0.045);
+  --glow-primary: rgba(34, 98, 152, 0.24);
+  --glow-secondary: rgba(18, 56, 94, 0.2);
+  --spotlight: rgba(114, 186, 238, 0.12);
+  --shadow-panel: 0 22px 56px rgba(0, 0, 0, 0.42);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #eef3f8;
+  --bg-elevated: #e4edf5;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --surface-hover: rgba(255, 255, 255, 0.97);
+  --surface-inset: rgba(227, 237, 247, 0.72);
+  --border: rgba(20, 52, 84, 0.14);
+  --border-strong: rgba(20, 52, 84, 0.28);
+  --ink: #0d1b2a;
+  --ink-2: #3b536b;
+  --muted: #647d96;
+  --accent: #1d6091;
+  --accent-bright: #144970;
+  --accent-deep: #144970;
+  --accent-contrast: #f4f9fd;
+  --accent-soft: rgba(29, 96, 145, 0.1);
+  --accent-ring: rgba(29, 96, 145, 0.3);
+  --status: #168562;
+  --code-bg: #0a1320;
+  --code-surface: #0f1c2e;
+  --code-border: rgba(142, 192, 232, 0.18);
+  --nav-bg: rgba(238, 243, 248, 0.38);
+  --grid-line: rgba(20, 52, 84, 0.055);
+  --glow-primary: rgba(95, 168, 220, 0.2);
+  --glow-secondary: rgba(142, 192, 232, 0.16);
+  --spotlight: rgba(29, 96, 145, 0.08);
+  --shadow-panel: 0 18px 46px rgba(17, 42, 68, 0.09);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+/* Blueprint ambient backdrop */
+.blueprint-shell {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 68% 44% at 78% 6%, var(--glow-primary), transparent 68%),
+    radial-gradient(ellipse 52% 40% at 14% 26%, var(--glow-secondary), transparent 72%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-elevated) 52%, var(--bg) 100%);
+  transition: background-color 0.35s ease;
+}
+
+.blueprint-grid {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 88% 72% at 50% 18%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 18%, #000 35%, transparent 100%);
+}
+
+/* Slow ambient drifting cold-blue light orbs */
+@keyframes ambientDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 22px, 0) scale(1.06);
+  }
+}
+
+@keyframes ambientDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -18px, 0) scale(1.08);
+  }
+}
+
+.ambient-orb-a {
+  animation: ambientDriftA 16s ease-in-out infinite;
+}
+
+.ambient-orb-b {
+  animation: ambientDriftB 20s ease-in-out infinite;
+}
+
+/* Sharp architectural CAD panels with 4-corner precision brackets */
+.arch-panel {
+  position: relative;
+  border-radius: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--shadow-panel);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+/* Crisp L-shaped CAD registration corner ticks */
+.cad-corners::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 20;
+  background:
+    linear-gradient(to right, var(--accent) 10px, transparent 10px) 0 0 / 100% 1.5px no-repeat,
+    linear-gradient(to bottom, var(--accent) 10px, transparent 10px) 0 0 / 1.5px 100% no-repeat,
+    linear-gradient(to left, var(--accent) 10px, transparent 10px) 100% 0 / 100% 1.5px no-repeat,
+    linear-gradient(to bottom, var(--accent) 10px, transparent 10px) 100% 0 / 1.5px 100% no-repeat,
+    linear-gradient(to right, var(--accent) 10px, transparent 10px) 0 100% / 100% 1.5px no-repeat,
+    linear-gradient(to top, var(--accent) 10px, transparent 10px) 0 100% / 1.5px 100% no-repeat,
+    linear-gradient(to left, var(--accent) 10px, transparent 10px) 100% 100% / 100% 1.5px no-repeat,
+    linear-gradient(to top, var(--accent) 10px, transparent 10px) 100% 100% / 1.5px 100% no-repeat;
+  opacity: 0.42;
+  transition: opacity 0.25s ease;
+}
+
+.cad-corners:hover::after {
+  opacity: 0.95;
+}
+
+.arch-panel-interactive:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight),
+    transparent 65%
+  );
+  transition: opacity 0.32s ease;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.arch-inset {
+  border-radius: 0;
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+}
+
+/* 45-degree chamfered precision buttons & tags matching the JX chip sigil */
+.chamfer-btn {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.chamfer-btn-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% 100%,
+    7px 100%,
+    0 calc(100% - 7px)
+  );
+}
+
+/* Editorial typography */
+.display-hero {
+  font-size: clamp(2.45rem, 4.3vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.3vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+
+/* Sharp instrument-grade workbench chassis */
+.workbench-frame {
+  position: relative;
+  border-radius: 0;
+  background: linear-gradient(165deg, #0b1524 0%, #070e19 100%);
+  border: 1px solid rgba(142, 192, 232, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 224, 255, 0.12),
+    0 28px 72px rgba(3, 10, 20, 0.45);
+  color: #e6f0fa;
+}
+
+/* Sharp diamond telemetry LED (replaces generic round dot) */
+@keyframes statusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(79, 209, 165, 0.5);
+  }
+  65% {
+    box-shadow: 0 0 0 5px rgba(79, 209, 165, 0);
+  }
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  transform: rotate(45deg);
+  background-color: var(--status);
+  animation: statusPulse 2.4s infinite;
+}
+
+/* Blinking code caret */
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.code-caret {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  vertical-align: -2px;
+  margin-left: 3px;
+  background-color: #7ec3f2;
+  animation: cursorBlink 1.05s steps(1) infinite;
+}
+
+/* Animated blueprint SVG wire signal flow */
+@keyframes wireFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes waveShift {
+  0%, 100% {
+    opacity: 0.78;
+    filter: drop-shadow(0 0 2px rgba(79, 209, 165, 0.35));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(79, 209, 165, 0.7));
+  }
+}
+
+.svg-wire-flow {
+  stroke-dasharray: 5 7;
+  animation: wireFlow 1.8s linear infinite;
+}
+
+.svg-wire-flow-slow {
+  stroke-dasharray: 4 8;
+  animation: wireFlow 2.6s linear infinite;
+}
+
+.svg-wave-pulse {
+  animation: waveShift 2.8s ease-in-out infinite;
+}
+
+/* Custom thin scrollbars inside code blocks */
+.code-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.code-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(142, 192, 232, 0.24);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .status-dot,
+  .ambient-orb-a,
+  .ambient-orb-b,
+  .code-caret,
+  .svg-wire-flow,
+  .svg-wire-flow-slow,
+  .svg-wave-pulse {
+    animation: none;
+  }
+}
