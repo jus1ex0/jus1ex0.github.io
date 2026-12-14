@@ -152,7 +152,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
     nav: {
       skills: 'Стек',
       projects: 'Проекты',
-      trajectory: 'Путь и МГТУ',
+      trajectory: 'Путь',
       principles: 'Подход',
       contact: 'Контакты',
       cta: 'Связаться',
@@ -735,7 +735,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
     nav: {
       skills: 'Stack',
       projects: 'Projects',
-      trajectory: 'Path & BMSTU',
+      trajectory: 'Path',
       principles: 'Approach',
       contact: 'Contact',
       cta: 'Get in touch',
